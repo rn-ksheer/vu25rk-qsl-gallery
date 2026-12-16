@@ -37,6 +37,8 @@ body{
 
 .site-header{
 
+    position:relative;
+
     text-align:center;
 
     padding:45px 20px;
@@ -75,8 +77,11 @@ main{
 }
 
 .gallery-search{
-    max-width:520px;
-    margin:0 auto 8px;
+    position:absolute;
+    top:24px;
+    right:max(20px, calc((100vw - 1500px) / 2));
+    width:260px;
+    text-align:left;
 }
 
 .gallery-search label{
@@ -101,18 +106,15 @@ main{
     outline-offset:2px;
 }
 
-#searchHint{
-    display:block;
-    margin-top:5px;
-    color:#999;
-    font-size:.85rem;
-}
-
 #galleryStatus{
     min-height:1.6em;
     margin:0 auto 10px;
     text-align:center;
     color:#aaa;
+}
+
+#galleryStatus:empty{
+    display:none;
 }
 
 
@@ -447,6 +449,12 @@ footer{
 ========================================================== */
 
 @media (max-width:900px){
+
+    .gallery-search{
+        position:static;
+        width:min(100%, 420px);
+        margin:22px auto 0;
+    }
 
     .gallery-grid{
 
