@@ -31,6 +31,14 @@
 
     <main>
 
+        <div class="gallery-search">
+            <label for="callsignSearch">Search by callsign</label>
+            <input id="callsignSearch" type="search" placeholder="Type a callsign, e.g. 9M4CSR"
+                autocomplete="off" aria-describedby="searchHint galleryStatus">
+            <span id="searchHint">Press Ctrl+F to search</span>
+        </div>
+        <p id="galleryStatus" role="status" aria-live="polite"></p>
+
         <!-- Gallery will be created here automatically -->
         <div id="galleryContainer"></div>
 

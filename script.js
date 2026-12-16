@@ -3,6 +3,8 @@
 ========================================================== */
 
 const galleryContainer = document.getElementById("galleryContainer");
+const callsignSearch = document.getElementById("callsignSearch");
+const galleryStatus = document.getElementById("galleryStatus");
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const imageCaption = document.getElementById("imageCaption");
@@ -58,6 +60,7 @@ function buildGallery() {
             const imageIndex = imageList.push(record) - 1;
             const card = document.createElement("div");
             card.className = "gallery-item";
+            card.dataset.callsign = record.callsign.toLocaleUpperCase();
 
             const img = document.createElement("img");
             img.src = imagePath;
@@ -76,10 +79,35 @@ function buildGallery() {
         });
 
         section.append(title, grid);
+        section.dataset.year = String(year);
+        title.dataset.year = String(year);
         galleryContainer.appendChild(section);
     });
 
     observeCards();
+    filterGallery();
+}
+
+function filterGallery() {
+    const query = callsignSearch.value.trim().toLocaleUpperCase();
+    let visibleCount = 0;
+
+    document.querySelectorAll(".year-section").forEach((section) => {
+        const cards = [...section.querySelectorAll(".gallery-item")];
+        let yearCount = 0;
+        cards.forEach((card) => {
+            const matches = !query || card.dataset.callsign.includes(query);
+            card.hidden = !matches;
+            if (matches) yearCount++;
+        });
+        section.hidden = yearCount === 0;
+        section.querySelector(".year-title").textContent = `${section.dataset.year} (${yearCount})`;
+        visibleCount += yearCount;
+    });
+
+    galleryStatus.textContent = query
+        ? (visibleCount ? `${visibleCount} matching QSL${visibleCount === 1 ? "" : "s"}` : `No QSLs found for “${callsignSearch.value.trim()}”`)
+        : "";
 }
 
 let cardObserver;
@@ -208,11 +236,26 @@ prevBtn.addEventListener("click", previousImage);
 nextBtn.addEventListener("click", nextImage);
 
 document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
+        event.preventDefault();
+        callsignSearch.focus();
+        callsignSearch.select();
+        return;
+    }
+
+    if (event.key === "Escape" && document.activeElement === callsignSearch && callsignSearch.value) {
+        callsignSearch.value = "";
+        filterGallery();
+        return;
+    }
+
     if (lightbox.classList.contains("hidden")) return;
     if (event.key === "ArrowLeft") { event.preventDefault(); previousImage(); }
     else if (event.key === "ArrowRight") { event.preventDefault(); nextImage(); }
     else if (event.key === "Escape") { event.preventDefault(); closeLightbox(); }
 });
+
+callsignSearch.addEventListener("input", filterGallery);
 
 imageStage.addEventListener("wheel", (event) => {
     if (lightbox.classList.contains("hidden")) return;
