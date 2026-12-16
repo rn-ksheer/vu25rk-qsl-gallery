@@ -3,6 +3,7 @@
 ========================================================== */
 
 const galleryContainer = document.getElementById("galleryContainer");
+const gallerySearch = document.getElementById("gallerySearch");
 const callsignSearch = document.getElementById("callsignSearch");
 const galleryStatus = document.getElementById("galleryStatus");
 const lightbox = document.getElementById("lightbox");
@@ -238,14 +239,16 @@ nextBtn.addEventListener("click", nextImage);
 document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
         event.preventDefault();
+        gallerySearch.hidden = false;
         callsignSearch.focus();
         callsignSearch.select();
         return;
     }
 
-    if (event.key === "Escape" && document.activeElement === callsignSearch && callsignSearch.value) {
+    if (event.key === "Escape" && !gallerySearch.hidden) {
         callsignSearch.value = "";
         filterGallery();
+        gallerySearch.hidden = true;
         return;
     }
 

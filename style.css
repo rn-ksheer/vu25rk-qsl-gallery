@@ -78,21 +78,28 @@ main{
 
 .gallery-search{
     position:absolute;
-    top:24px;
+    top:58px;
     right:max(20px, calc((100vw - 1500px) / 2));
-    width:260px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:auto;
     text-align:left;
+    z-index:10000;
+}
+
+.gallery-search[hidden]{
+    display:none !important;
 }
 
 .gallery-search label{
-    display:block;
-    margin-bottom:7px;
+    white-space:nowrap;
     color:#ddd;
     font-weight:600;
 }
 
 #callsignSearch{
-    width:100%;
+    width:260px;
     padding:12px 14px;
     border:1px solid #444;
     border-radius:8px;
@@ -452,8 +459,15 @@ footer{
 
     .gallery-search{
         position:static;
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
         width:min(100%, 420px);
         margin:22px auto 0;
+    }
+
+    #callsignSearch{
+        width:100%;
     }
 
     .gallery-grid{
