@@ -87,8 +87,8 @@
                     });
                 });
 
-                const sortedTotals = [...totals.entries()].sort(([callsignA], [callsignB]) =>
-                    callsignA.localeCompare(callsignB)
+                const sortedTotals = [...totals.entries()].sort(([callsignA, countA], [callsignB, countB]) =>
+                    countB - countA || callsignA.localeCompare(callsignB)
                 );
 
                 list.replaceChildren();
